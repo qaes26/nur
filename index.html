@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى حبيبتي رندا</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 100%);
+            overflow-x: hidden;
+        }
+        
+        .handwritten {
+            font-family: 'Amiri', serif;
+        }
+
+        .heart-beat {
+            animation: beat 1.5s infinite;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: #ec4899;
+            opacity: 0.6;
+            animation: float Up 15s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .modal-open {
+            display: flex;
+            animation: zoomIn 0.3s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative">
+
+    <!-- Background Animation Elements -->
+    <div id="hearts-container" class="absolute inset-0 pointer-events-none overflow-hidden h-full w-full"></div>
+
+    <!-- Main Card -->
+    <div class="glass-card p-8 rounded-3xl max-w-md w-full mx-4 text-center z-10 fade-in relative" style="animation-delay: 0.2s;">
+        <div class="mb-6 relative">
+            <div class="absolute inset-0 flex items-center justify-center animate-pulse opacity-50">
+                <i class="fas fa-heart text-pink-200 text-9xl"></i>
+            </div>
+            <i class="fas fa-heart-pulse text-pink-500 text-6xl heart-beat relative z-10"></i>
+        </div>
+        
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">سلامة قلبك يا رندا</h1>
+        <p class="text-pink-600 text-lg mb-6">يا أغلى ناسي</p>
+        
+        <p class="text-gray-600 mb-8 leading-relaxed">
+            حبيبتي مريضة اليوم وقلبي معها.. <br>
+            عملت هاد الاشي البسيط عشان أقلك قديش بحبك.
+        </p>
+
+        <button onclick="openLetter()" class="bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105 hover:shadow-xl focus:outline-none ring-4 ring-pink-200">
+            <i class="fas fa-envelope-open-text ml-2"></i> اقرئي رسالتي
+        </button>
+    </div>
+
+    <!-- The Letter Modal -->
+    <div id="letterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+        <div class="glass-card max-w-lg w-full rounded-2xl p-8 relative shadow-2xl overflow-y-auto max-h-[90vh]">
+            <!-- Close Button -->
+            <button onclick="closeLetter()" class="absolute top-4 left-4 text-gray-400 hover:text-pink-600 transition">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+
+            <div class="text-center">
+                <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-hand-holding-heart text-pink-500 text-2xl"></i>
+                </div>
+                
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 handwritten">إلى حبيبة روحي رندا..</h2>
+                
+                <div class="text-right space-y-4 text-gray-700 leading-8 handwritten text-xl">
+                    <p>
+                        يا عمري أنتِ، بتمنى الوجع يكون فيني ولا فيكِ. سلامتك ألف سلامة يا نور عيوني.
+                    </p>
+                    <p class="text-pink-600 font-semibold border-r-4 border-pink-300 pr-3 my-4 bg-pink-50 py-2 rounded-l-lg">
+                        اليوم كان غير كل الأيام..
+                    </p>
+                    <p>
+                        لما <span class="text-rose-500 font-bold">بستك</span> اليوم، حسيت بشعور بجنن، شعور أخدني لعالم تاني ما فيه غير أنا وأنتِ.
+                    </p>
+                    <p>
+                        ولما <span class="text-rose-500 font-bold">نمتي ع كتفي</span>، حسيت بالأمان، حسيت اني ملكت الدنيا وما فيها، وإنك ملجأي وسكني.
+                    </p>
+                    <p>
+                        ولما <span class="text-rose-500 font-bold">مصيت خدك</span>، داب قلبي وحسيت بشعور بجنن، شعور بيخلي الواحد ينسى كل شي إلا حبك.
+                    </p>
+                    <p class="mt-6 text-center text-gray-800">
+                        جد بحبك يا رندا.. بحبك فوق ما تتصوري.<br>
+                        قومي بالسلامة يا أميرتي.
+                    </p>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-pink-100 text-center">
+                    <p class="text-sm text-gray-500">حبيبك ومجنونك</p>
+                    <div class="flex justify-center gap-2 mt-2">
+                        <i class="fas fa-heart text-red-500 animate-bounce"></i>
+                        <i class="fas fa-heart text-red-500 animate-bounce" style="animation-delay: 0.1s"></i>
+                        <i class="fas fa-heart text-red-500 animate-bounce" style="animation-delay: 0.2s"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create Floating Hearts Background
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const symbols = ['❤', '💖', '🌸', '✨', '🌹'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                
+                container.appendChild(heart);
+                
+                // Remove element after animation finishes to prevent memory leak
+                setTimeout(() => {
+                    heart.remove();
+                }, 20000);
+            }, 500);
+        }
+
+        // Modal Logic
+        function openLetter() {
+            const modal = document.getElementById('letterModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('modal-open');
+            
+            // Trigger confetti or more hearts when opening
+            createBurst();
+        }
+
+        function closeLetter() {
+            const modal = document.getElementById('letterModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('modal-open');
+        }
+
+        // Simple burst effect when reading the letter
+        function createBurst() {
+            const colors = ['#ec4899', '#f43f5e', '#fb7185'];
+            for(let i=0; i<30; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.left = '50%';
+                particle.style.top = '50%';
+                particle.style.width = '10px';
+                particle.style.height = '10px';
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.borderRadius = '50%';
+                particle.style.zIndex = '100';
+                particle.style.transition = 'all 1s ease-out';
+                
+                document.body.appendChild(particle);
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 200 + 50;
+                
+                requestAnimationFrame(() => {
+                    particle.style.transform = `translate(${Math.cos(angle) * velocity}px, ${Math.sin(angle) * velocity}px) scale(0)`;
+                    particle.style.opacity = '0';
+                });
+
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+
+        // Close modal on outside click
+        document.getElementById('letterModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLetter();
+            }
+        });
+
+        // Initialize
+        createHearts();
+    </script>
+</body>
+</html>
+
